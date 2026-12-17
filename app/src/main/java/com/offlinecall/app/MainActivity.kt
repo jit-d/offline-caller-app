@@ -28,7 +28,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
     private lateinit var peerText: TextView
     private lateinit var callButton: Button
     private lateinit var keepTryingSwitch: Switch
-    private lateinit var peerListText: TextView
+    private lateinit var peerListContainer: LinearLayout
     private lateinit var wifiDirect: WifiDirectManager
     private val connection = ConnectionManager()
     private val audio = AudioEngine()
@@ -188,19 +188,10 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
             setTextColor(Color.LTGRAY)
             setPadding(0, dp(4), 0, dp(8))
         }
-        peerListText = TextView(this).apply {
-            text = "No peers yet"
-            textSize = 12f
-            gravity = Gravity.CENTER
-            setTextColor(Color.rgb(150, 160, 180))
+        peerListContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(4), dp(4), dp(4), dp(10))
-            setOnClickListener {
-                if (peers.isNotEmpty()) {
-                    val target = peers.first()
-                    statusText.text = "●  Connecting to ${target.deviceName}…"
-                    wifiDirect.connect(target)
-                }
-            }
         }
         callButton = Button(this).apply {
             text = "CALL"
@@ -244,7 +235,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
         idleContainer.addView(subtitle)
         idleContainer.addView(statusText)
         idleContainer.addView(peerText)
-        idleContainer.addView(peerListText)
+        idleContainer.addView(peerListContainer)
         idleContainer.addView(callButton, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT
@@ -526,11 +517,31 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
 
     override fun onPeersChanged(peers: List<WifiP2pDevice>) {
         this.peers = peers
+        peerListContainer.removeAllViews()
         if (peers.isEmpty()) {
-            peerListText.text = "No peers yet"
+            val empty = TextView(this).apply {
+                text = "No peers yet"
+                textSize = 13f
+                setTextColor(Color.rgb(150, 160, 180))
+                gravity = Gravity.CENTER
+                setPadding(dp(4), dp(6), dp(4), dp(6))
+            }
+            peerListContainer.addView(empty)
         } else {
-            peerListText.text = peers.joinToString("\n") { d ->
-                "${d.deviceName}  (${statusName(d.status)})"
+            peers.forEach { device ->
+                val row = Button(this).apply {
+                    text = "${device.deviceName}  (${statusName(device.status)})"
+                    textSize = 14f
+                    isAllCaps = false
+                    setOnClickListener {
+                        statusText.text = "●  Connecting to ${device.deviceName}…"
+                        wifiDirect.connect(device)
+                    }
+                }
+                peerListContainer.addView(row, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(6) })
             }
         }
     }
