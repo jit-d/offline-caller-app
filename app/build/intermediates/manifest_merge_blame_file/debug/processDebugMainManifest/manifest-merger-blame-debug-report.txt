@@ -11,36 +11,70 @@
 9        android:targetSdkVersion="36" />
 9-->INJECTED
 10
-11    <application
-11-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:3:5-19:19
-12        android:allowBackup="false"
-12-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:4:9-36
-13        android:debuggable="true"
-14        android:extractNativeLibs="false"
-14-->INJECTED
-15        android:label="Offline Caller"
-15-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:5:9-39
-16        android:theme="@android:style/Theme.Material.Light.NoActionBar"
-16-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:6:9-72
-17        android:usesCleartextTraffic="false" >
-17-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:7:9-45
-18        <activity
-18-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:9:9-18:20
-19            android:name="com.offlinecall.app.MainActivity"
-19-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:10:13-41
-20            android:exported="true" >
-20-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:11:13-36
-21            <intent-filter>
-21-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:13:13-16:29
-22                <action android:name="android.intent.action.MAIN" />
-22-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:14:17-69
-22-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:14:25-66
-23
-24                <category android:name="android.intent.category.LAUNCHER" />
-24-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:15:17-77
-24-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:15:27-74
-25            </intent-filter>
-26        </activity>
-27    </application>
+11    <uses-feature
+11-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:3:5-5:36
+12        android:name="android.hardware.wifi.direct"
+12-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:4:9-52
+13        android:required="false" />
+13-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:5:9-33
+14
+15    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+15-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:7:5-76
+15-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:7:22-73
+16    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+16-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:8:5-76
+16-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:8:22-73
+17    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+17-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:9:5-79
+17-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:9:22-76
+18    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+18-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:10:5-79
+18-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:10:22-76
+19    <uses-permission android:name="android.permission.INTERNET" />
+19-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:11:5-67
+19-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:11:22-64
+20
+21    <!-- Android 13+ (API 33+) -->
+22    <uses-permission
+22-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:14:5-15:58
+23        android:name="android.permission.NEARBY_WIFI_DEVICES"
+23-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:14:22-75
+24        android:usesPermissionFlags="neverForLocation" />
+24-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:15:9-55
+25
+26    <!-- Android 12 and below need location for Wi-Fi Direct discovery -->
+27    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+27-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:18:5-79
+27-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:18:22-76
 28
-29</manifest>
+29    <application
+29-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:20:5-35:19
+30        android:allowBackup="false"
+30-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:21:9-36
+31        android:debuggable="true"
+32        android:extractNativeLibs="false"
+32-->INJECTED
+33        android:label="Offline Caller"
+33-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:22:9-39
+34        android:theme="@android:style/Theme.Material.Light.NoActionBar" >
+34-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:23:9-72
+35        <activity
+35-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:25:9-34:20
+36            android:name="com.offlinecall.app.MainActivity"
+36-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:26:13-41
+37            android:exported="true" >
+37-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:27:13-36
+38            <intent-filter>
+38-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:29:13-32:29
+39                <action android:name="android.intent.action.MAIN" />
+39-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:30:17-69
+39-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:30:25-66
+40
+41                <category android:name="android.intent.category.LAUNCHER" />
+41-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:31:17-77
+41-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:31:27-74
+42            </intent-filter>
+43        </activity>
+44    </application>
+45
+46</manifest>
