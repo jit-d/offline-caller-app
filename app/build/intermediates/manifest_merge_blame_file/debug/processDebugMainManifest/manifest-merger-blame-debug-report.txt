@@ -1,0 +1,46 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.offlinecall.app"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="30"
+8-->INJECTED
+9        android:targetSdkVersion="36" />
+9-->INJECTED
+10
+11    <application
+11-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:3:5-19:19
+12        android:allowBackup="false"
+12-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:4:9-36
+13        android:debuggable="true"
+14        android:extractNativeLibs="false"
+14-->INJECTED
+15        android:label="Offline Caller"
+15-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:5:9-39
+16        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+16-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:6:9-72
+17        android:usesCleartextTraffic="false" >
+17-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:7:9-45
+18        <activity
+18-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:9:9-18:20
+19            android:name="com.offlinecall.app.MainActivity"
+19-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:10:13-41
+20            android:exported="true" >
+20-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:11:13-36
+21            <intent-filter>
+21-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:13:13-16:29
+22                <action android:name="android.intent.action.MAIN" />
+22-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:14:17-69
+22-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:14:25-66
+23
+24                <category android:name="android.intent.category.LAUNCHER" />
+24-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:15:17-77
+24-->/workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:15:27-74
+25            </intent-filter>
+26        </activity>
+27    </application>
+28
+29</manifest>

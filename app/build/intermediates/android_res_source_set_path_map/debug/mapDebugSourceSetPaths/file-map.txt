@@ -1,0 +1,8 @@
+com.offlinecall.app-pngs-0 /workspaces/offline-caller-app/app/build/generated/res/pngs/debug
+com.offlinecall.app-updated_navigation_xml-1 /workspaces/offline-caller-app/app/build/generated/updated_navigation_xml/debug
+com.offlinecall.app-packageDebugResources-2 /workspaces/offline-caller-app/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.offlinecall.app-packageDebugResources-3 /workspaces/offline-caller-app/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.offlinecall.app-debug-4 /workspaces/offline-caller-app/app/build/intermediates/merged_res/debug/mergeDebugResources
+com.offlinecall.app-debug-5 /workspaces/offline-caller-app/app/src/debug/res
+com.offlinecall.app-main-6 /workspaces/offline-caller-app/app/src/main/res
+gradleHome-0 /home/codespace/.gradle
