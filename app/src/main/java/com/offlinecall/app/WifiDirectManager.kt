@@ -13,7 +13,6 @@ import android.net.wifi.p2p.WifiP2pInfo
 import android.net.wifi.p2p.WifiP2pManager
 import android.os.Build
 import android.os.Looper
-import java.net.InetAddress
 
 class WifiDirectManager(private val context: Context) {
 
@@ -27,12 +26,13 @@ class WifiDirectManager(private val context: Context) {
 
     var listener: Listener? = null
 
+    var lastKnownPeerName: String? = null
+        private set
+
     private val manager: WifiP2pManager? =
         context.getSystemService(Context.WIFI_P2P_SERVICE) as? WifiP2pManager
     private var channel: WifiP2pManager.Channel? = null
     private var receiverRegistered = false
-    var lastKnownPeerName: String? = null
-        private set
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
@@ -93,11 +93,6 @@ class WifiDirectManager(private val context: Context) {
     fun startDiscovery() {
         val m = manager ?: return
         val c = channel ?: return
-        // Clean up leftover P2P group state before discovery
-        m.removeGroup(c, object : WifiP2pManager.ActionListener {
-            override fun onSuccess() {}
-            override fun onFailure(reason: Int) {}
-        })
         m.discoverPeers(c, object : WifiP2pManager.ActionListener {
             override fun onSuccess() {}
             override fun onFailure(reason: Int) {
@@ -118,12 +113,9 @@ class WifiDirectManager(private val context: Context) {
     fun connect(device: WifiP2pDevice) {
         val m = manager ?: return
         val c = channel ?: return
+        lastKnownPeerName = device.deviceName
         val config = WifiP2pConfig().apply {
             deviceAddress = device.deviceAddress
-            // Preference: higher = more likely group owner. 0 = client, 15 = GO.
-            // We let one side (the one who taps "Create") be GO by setting 15,
-            // and "Join" side sets 0. For now we default to 0 (client) and rely
-            // on the OS to negotiate if both are 0.
             groupOwnerIntent = 0
         }
         m.connect(c, config, object : WifiP2pManager.ActionListener {
@@ -170,8 +162,8 @@ class WifiDirectManager(private val context: Context) {
 
     private fun reasonName(reason: Int): String = when (reason) {
         WifiP2pManager.P2P_UNSUPPORTED -> "P2P_UNSUPPORTED"
-        WifiP2pManager.BUSY -> "BUSY"
-        WifiP2pManager.ERROR -> "ERROR"
+        WifiP2pManager.BUSY -> "BUSY (频率限制, 等30秒再试)"
+        WifiP2pManager.ERROR -> "ERROR (检查位置服务是否开启)"
         else -> "UNKNOWN($reason)"
     }
 }
