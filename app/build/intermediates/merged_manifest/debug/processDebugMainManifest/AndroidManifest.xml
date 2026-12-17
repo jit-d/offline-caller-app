@@ -19,9 +19,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <!-- Android 13+ (API 33+) -->
-    <uses-permission
-        android:name="android.permission.NEARBY_WIFI_DEVICES"
-        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" />
 
     <!-- Android 12 and below need location for Wi-Fi Direct discovery -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
