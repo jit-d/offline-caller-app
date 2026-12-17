@@ -74,7 +74,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
             if (connection.connected) return
             statusText.text = "●  Searching for peer…"
             wifiDirect.startDiscovery()
-            main.postDelayed(this, 10000L)
+            main.postDelayed(this, 30000L)
         }
     }
 
@@ -218,7 +218,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
                 if (isChecked) {
                     ensurePermissionsThenDiscover()
                     main.removeCallbacks(retryRunnable)
-                    main.postDelayed(retryRunnable, 10000L)
+                    main.postDelayed(retryRunnable, 30000L)
                 } else {
                     main.removeCallbacks(retryRunnable)
                     wifiDirect.stopDiscovery()

@@ -93,6 +93,11 @@ class WifiDirectManager(private val context: Context) {
     fun startDiscovery() {
         val m = manager ?: return
         val c = channel ?: return
+        // Clean up leftover P2P group state before discovery
+        m.removeGroup(c, object : WifiP2pManager.ActionListener {
+            override fun onSuccess() {}
+            override fun onFailure(reason: Int) {}
+        })
         m.discoverPeers(c, object : WifiP2pManager.ActionListener {
             override fun onSuccess() {}
             override fun onFailure(reason: Int) {
