@@ -66,6 +66,18 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
         }
     }
 
+    private var keepTryingOn = false
+
+    private val retryRunnable = object : Runnable {
+        override fun run() {
+            if (!keepTryingOn) return
+            if (connection.connected) return
+            statusText.text = "●  Searching for peer…"
+            wifiDirect.startDiscovery()
+            main.postDelayed(this, 10000L)
+        }
+    }
+
     private val PERM_REQUEST = 100
 
     private fun dp(value: Int): Int =
@@ -101,6 +113,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
                 peerText.text = "Peer: ${this@MainActivity.peerName}"
                 statusText.text = "●  Connected — ready"
                 callButton.isEnabled = true
+                main.removeCallbacks(retryRunnable)
             }
             override fun onDisconnected() {
                 peerText.text = "Peer: —"
@@ -110,6 +123,10 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
                 inCall = false
                 ringing = false
                 showIdle()
+                if (keepTryingOn) {
+                    main.removeCallbacks(retryRunnable)
+                    main.postDelayed(retryRunnable, 3000L)
+                }
             }
             override fun onMessage(type: MsgType) { handleMessage(type) }
             override fun onAudio(pcm: ByteArray) { audio.onAudioReceived(pcm) }
@@ -197,9 +214,13 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
             setTextColor(Color.WHITE)
             setPadding(dp(8), dp(10), dp(8), dp(10))
             setOnCheckedChangeListener { _, isChecked ->
+                keepTryingOn = isChecked
                 if (isChecked) {
                     ensurePermissionsThenDiscover()
+                    main.removeCallbacks(retryRunnable)
+                    main.postDelayed(retryRunnable, 10000L)
                 } else {
+                    main.removeCallbacks(retryRunnable)
                     wifiDirect.stopDiscovery()
                     statusText.text = "●  Keep Trying OFF"
                 }
@@ -405,6 +426,15 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
         }
     }
 
+    private fun hasDiscoveryPermissions(): Boolean {
+        val perms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            arrayOf(Manifest.permission.NEARBY_WIFI_DEVICES)
+        } else {
+            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        }
+        return perms.all { checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
+    }
+
     private fun hasPermissions(): Boolean {
         return requiredPermissions().all {
             checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
@@ -412,7 +442,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
     }
 
     private fun ensurePermissionsThenDiscover() {
-        if (hasPermissions()) {
+        if (hasDiscoveryPermissions()) {
             statusText.text = "●  Searching for peer…"
             wifiDirect.startDiscovery()
         } else {
@@ -427,11 +457,11 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == PERM_REQUEST) {
-            if (hasPermissions()) {
+            if (hasDiscoveryPermissions()) {
                 statusText.text = "●  Searching for peer…"
                 wifiDirect.startDiscovery()
             } else {
-                statusText.text = "●  Permissions denied"
+                statusText.text = "●  Discovery permission denied"
                 keepTryingSwitch.isChecked = false
             }
         }
@@ -537,6 +567,8 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
 
     override fun onDestroy() {
         super.onDestroy()
+        keepTryingOn = false
+        main.removeCallbacks(retryRunnable)
         cellular.stop()
         audio.stop()
         connection.stop()

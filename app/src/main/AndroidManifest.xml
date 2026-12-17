@@ -16,6 +16,7 @@
 
     <!-- Android 12 and below need location for Wi-Fi Direct discovery -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
         android:allowBackup="false"

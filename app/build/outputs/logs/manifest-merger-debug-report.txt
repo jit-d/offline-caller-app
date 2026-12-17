@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-37:12
-INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-37:12
-INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-37:12
-INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-37:12
+ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-38:12
+INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-38:12
+INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-38:12
+INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:1:1-38:12
 	package
 		INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml
 	android:versionName
@@ -46,33 +46,37 @@ uses-permission#android.permission.ACCESS_FINE_LOCATION
 ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:18:5-79
 	android:name
 		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:18:22-76
+uses-permission#android.permission.RECORD_AUDIO
+ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:19:5-71
+	android:name
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:19:22-68
 application
-ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:20:5-35:19
-INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:20:5-35:19
+ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:21:5-36:19
+INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:21:5-36:19
 	android:extractNativeLibs
 		INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml
 	android:label
-		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:22:9-39
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:23:9-39
 	android:allowBackup
-		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:21:9-36
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:22:9-36
 	android:theme
-		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:23:9-72
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:24:9-72
 activity#com.offlinecall.app.MainActivity
-ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:25:9-34:20
+ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:26:9-35:20
 	android:exported
-		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:27:13-36
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:28:13-36
 	android:name
-		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:26:13-41
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:27:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:29:13-32:29
+ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:30:13-33:29
 action#android.intent.action.MAIN
-ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:30:17-69
+ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:31:17-69
 	android:name
-		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:30:25-66
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:31:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:31:17-77
+ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:32:17-77
 	android:name
-		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:31:27-74
+		ADDED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml:32:27-74
 uses-sdk
 INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /workspaces/offline-caller-app/app/src/main/AndroidManifest.xml
