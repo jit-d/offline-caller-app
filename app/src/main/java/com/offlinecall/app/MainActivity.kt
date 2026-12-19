@@ -72,8 +72,12 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
         override fun run() {
             if (!keepTryingOn) return
             if (connection.connected) return
+            if (wifiDirect.isHandshakeInFlight()) {
+                main.postDelayed(this, 5000L)
+                return
+            }
             statusText.text = "●  Searching for peer…"
-            wifiDirect.startDiscovery()
+            wifiDirect.startDiscovery(connection.connected)
             main.postDelayed(this, 30000L)
         }
     }
@@ -116,6 +120,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
                 main.removeCallbacks(retryRunnable)
             }
             override fun onDisconnected() {
+                wifiDirect.isConnecting = false
                 peerText.text = "Peer: —"
                 statusText.text = "●  Disconnected — searching…"
                 callButton.isEnabled = false
@@ -555,6 +560,7 @@ class MainActivity : Activity(), WifiDirectManager.Listener {
     }
 
     override fun onGroupInfo(info: WifiP2pInfo, peerName: String?) {
+        wifiDirect.isConnecting = false
         statusText.text = "●  Group formed. GO=${info.isGroupOwner}"
         if (info.isGroupOwner) {
             connection.startAsGroupOwner()

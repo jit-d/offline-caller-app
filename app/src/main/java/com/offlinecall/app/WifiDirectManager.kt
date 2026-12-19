@@ -90,9 +90,31 @@ class WifiDirectManager(private val context: Context) {
     }
 
     @SuppressLint("MissingPermission")
-    fun startDiscovery() {
+    @Volatile var isConnecting: Boolean = false
+    @Volatile var lastConnectAttemptMs: Long = 0L
+
+    fun isHandshakeInFlight(): Boolean {
+        return isConnecting && (System.currentTimeMillis() - lastConnectAttemptMs < 15000L)
+    }
+
+    fun startDiscovery(isSocketConnected: Boolean = false) {
         val m = manager ?: return
         val c = channel ?: return
+        if (isSocketConnected || isHandshakeInFlight()) return
+
+        m.requestGroupInfo(c) { group ->
+            if (group != null && !isSocketConnected && !isHandshakeInFlight()) {
+                m.removeGroup(c, object : WifiP2pManager.ActionListener {
+                    override fun onSuccess() { runDiscoverPeers(m, c) }
+                    override fun onFailure(reason: Int) { runDiscoverPeers(m, c) }
+                })
+            } else {
+                runDiscoverPeers(m, c)
+            }
+        }
+    }
+
+    private fun runDiscoverPeers(m: WifiP2pManager, c: WifiP2pManager.Channel) {
         m.discoverPeers(c, object : WifiP2pManager.ActionListener {
             override fun onSuccess() {}
             override fun onFailure(reason: Int) {
@@ -114,15 +136,26 @@ class WifiDirectManager(private val context: Context) {
         val m = manager ?: return
         val c = channel ?: return
         lastKnownPeerName = device.deviceName
-        val config = WifiP2pConfig().apply {
-            deviceAddress = device.deviceAddress
+        isConnecting = true
+        lastConnectAttemptMs = System.currentTimeMillis()
+
+        m.stopPeerDiscovery(c, null)
+
+        val builder = WifiP2pConfig.Builder()
+            .setDeviceAddress(android.net.MacAddress.fromString(device.deviceAddress))
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            builder.setGroupOperatingBand(WifiP2pConfig.GROUP_OWNER_BAND_2GHZ)
+        }
+        val config = builder.build().apply {
             groupOwnerIntent = 0
         }
+
         m.connect(c, config, object : WifiP2pManager.ActionListener {
             override fun onSuccess() {
                 listener?.onError("Connection request sent to ${device.deviceName}")
             }
             override fun onFailure(reason: Int) {
+                isConnecting = false
                 listener?.onError("connect failed: ${reasonName(reason)}")
             }
         })
